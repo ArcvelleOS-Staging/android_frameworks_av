@@ -8104,7 +8104,8 @@ status_t AudioPolicyManager::checkOutputsForDevice(const sp<DeviceDescriptor>& d
             }
         }
 
-        if (profiles.empty()) {
+        // A matching profile may be at capacity or reserved for MMAP.
+        if (profiles.empty() || outputs.empty()) {
             ALOGW("checkOutputsForDevice(): No output available for device %04x", deviceType);
             return BAD_VALUE;
         }
